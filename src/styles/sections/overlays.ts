@@ -17,7 +17,7 @@ export function build(t: ZoneOutTheme): string {
 .truck-road {
   position: relative;
   width: 100%;
-  height: 68px;
+  height: 48px;
   background-color: ${colors.bgElevated};
   display: flex;
   align-items: center;
@@ -40,11 +40,20 @@ export function build(t: ZoneOutTheme): string {
 }
 
 .truck-shoulder--top {
-  top: 6px;
+  top: 4px;
 }
 
 .truck-shoulder--bottom {
-  bottom: 6px;
+  bottom: 4px;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .truck-shoulder--top {
+    top: 6px;
+  }
+  .truck-shoulder--bottom {
+    bottom: 6px;
+  }
 }
 
 .truck-lane-line {
@@ -76,10 +85,10 @@ export function build(t: ZoneOutTheme): string {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 8px;
+  bottom: 5px;
   display: flex;
   justify-content: space-between;
-  font-size: 0.64rem;
+  font-size: 0.56rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -87,12 +96,19 @@ export function build(t: ZoneOutTheme): string {
   pointer-events: none;
 }
 
+@media (min-width: ${breakpoints.md}) {
+  .truck-endpoints {
+    bottom: 8px;
+    font-size: 0.64rem;
+  }
+}
+
 .truck-vehicle {
   position: absolute;
   top: 50%;
   left: 0;
   transform: translate3d(0, -50%, 0);
-  width: 148px;
+  width: 102px;
   will-change: transform;
   pointer-events: none;
   z-index: 2;
@@ -107,9 +123,9 @@ export function build(t: ZoneOutTheme): string {
 .truck-headlights {
   position: absolute;
   top: 50%;
-  right: -46px;
-  width: 60px;
-  height: 44px;
+  right: -28px;
+  width: 38px;
+  height: 28px;
   transform: translateY(-50%);
   background: radial-gradient(
     ellipse at left center,
@@ -117,6 +133,14 @@ export function build(t: ZoneOutTheme): string {
     transparent 75%
   );
   pointer-events: none;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .truck-headlights {
+    right: -46px;
+    width: 60px;
+    height: 44px;
+  }
 }
 
 .truck-vehicle__img {
