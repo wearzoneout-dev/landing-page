@@ -1,0 +1,151 @@
+[
+  {
+    "id": "zo-01",
+    "name": "Static Noise Oversized Tee",
+    "shirtType": "Oversized Tee • 240 GSM Combed Cotton",
+    "description": "Heavyweight drop-shoulder tee with bold chest graphic and reinforced ribbed collar. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "oversized",
+    "channel": "retail",
+    "price": 999,
+    "wholesalePrice": 620,
+    "minWholesaleQty": 25,
+    "badge": "Originals",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-1.jpg" },
+      { "name": "Sand Beige", "hex": "#D6C5AD", "image": "/images/product-3.jpg" },
+      { "name": "Off White", "hex": "#EFECE6", "image": "/images/product-7.jpg" }
+    ]
+  },
+  {
+    "id": "zo-02",
+    "name": "Stitch Line Heavy Tee",
+    "shirtType": "Oversized Tee • 240 GSM Heavy Cotton",
+    "description": "Boxy streetwear silhouette with distressed orange chest emblem and soft-touch finish. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "oversized",
+    "channel": "both",
+    "price": 1099,
+    "wholesalePrice": 680,
+    "minWholesaleQty": 25,
+    "badge": "Best Seller",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Ash Grey", "hex": "#7E8082", "image": "/images/product-2.jpg" },
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-1.jpg" },
+      { "name": "Sand Beige", "hex": "#D6C5AD", "image": "/images/product-3.jpg" }
+    ]
+  },
+  {
+    "id": "zo-03",
+    "name": "Night Shift Boxy Tee",
+    "shirtType": "Boxy Oversized • 220 GSM 100% Cotton",
+    "description": "Breathable 100% cotton tee with high-contrast front and back streetwear typography. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "oversized",
+    "channel": "retail",
+    "price": 949,
+    "wholesalePrice": 590,
+    "minWholesaleQty": 25,
+    "badge": "Originals",
+    "sizes": ["S", "M", "L", "XL"],
+    "colors": [
+      { "name": "Sand Beige", "hex": "#D6C5AD", "image": "/images/product-3.jpg" },
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-1.jpg" }
+    ]
+  },
+  {
+    "id": "zo-04",
+    "name": "Blank Canvas Crew (Custom)",
+    "shirtType": "Regular Fit • 180 GSM Combed Cotton",
+    "description": "Pre-shrunk crew-neck blank engineered for crisp custom printing and team runs. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "regular",
+    "channel": "wholesale",
+    "price": 699,
+    "wholesalePrice": 390,
+    "minWholesaleQty": 25,
+    "badge": "Custom Print",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Off White", "hex": "#EFECE6", "image": "/images/product-4.jpg" },
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-5.jpg" },
+      { "name": "Ash Grey", "hex": "#7E8082", "image": "/images/product-8.jpg" }
+    ]
+  },
+  {
+    "id": "zo-05",
+    "name": "Raw Frequency Regular Tee",
+    "shirtType": "Regular Fit • 200 GSM Combed Cotton",
+    "description": "Clean everyday cut with durable neck rib and sharp chest graphic print. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "regular",
+    "channel": "retail",
+    "price": 799,
+    "wholesalePrice": 480,
+    "minWholesaleQty": 25,
+    "badge": "Originals",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-5.jpg" },
+      { "name": "Off White", "hex": "#EFECE6", "image": "/images/product-4.jpg" }
+    ]
+  },
+  {
+    "id": "zo-06",
+    "name": "Heavy Drop Blank (Bulk)",
+    "shirtType": "Oversized Blank • 240 GSM French Cotton",
+    "description": "Thick-collar oversized blank built for events, crews, and retail resellers. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "oversized",
+    "channel": "wholesale",
+    "price": 849,
+    "wholesalePrice": 490,
+    "minWholesaleQty": 25,
+    "badge": "Bulk",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Charcoal", "hex": "#2A2B2E", "image": "/images/product-6.jpg" },
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-1.jpg" },
+      { "name": "Sand Beige", "hex": "#D6C5AD", "image": "/images/product-3.jpg" }
+    ]
+  },
+  {
+    "id": "zo-07",
+    "name": "Concrete Pulse Oversized Tee",
+    "shirtType": "Oversized Tee • 240 GSM Washed Cotton",
+    "description": "Enzyme-washed soft cotton feel with bold typographic streetwear print. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "oversized",
+    "channel": "both",
+    "price": 1049,
+    "wholesalePrice": 640,
+    "minWholesaleQty": 25,
+    "badge": "Originals",
+    "sizes": ["S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Off White", "hex": "#EFECE6", "image": "/images/product-7.jpg" },
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-1.jpg" }
+    ]
+  },
+  {
+    "id": "zo-08",
+    "name": "Street Core Regular Tee",
+    "shirtType": "Regular Fit • 200 GSM Ring-Spun Cotton",
+    "description": "Versatile regular-fit tee for daily wear, custom prints, or crew merch. [PLACEHOLDER]",
+    "category": "tshirts",
+    "fit": "regular",
+    "channel": "both",
+    "price": 849,
+    "wholesalePrice": 495,
+    "minWholesaleQty": 25,
+    "badge": "Custom Ready",
+    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "colors": [
+      { "name": "Ash Grey", "hex": "#7E8082", "image": "/images/product-8.jpg" },
+      { "name": "Jet Black", "hex": "#141414", "image": "/images/product-5.jpg" },
+      { "name": "Off White", "hex": "#EFECE6", "image": "/images/product-4.jpg" }
+    ]
+  }
+]
