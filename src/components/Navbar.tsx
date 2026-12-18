@@ -8,7 +8,10 @@ export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled((prev) => (prev ? y > 16 : y > 48));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -50,7 +53,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          <div className="navbar__actions">
+          {/* <div className="navbar__actions">
             <RippleButton
               href={buildWhatsAppUrl(
                 "Hi Zone Out, I want to enquire about your t-shirts.",
@@ -85,7 +88,7 @@ export function Navbar() {
                 )}
               </svg>
             </button>
-          </div>
+          </div> */}
         </div>
       </header>
 

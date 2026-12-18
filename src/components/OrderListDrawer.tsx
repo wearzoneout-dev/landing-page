@@ -25,10 +25,14 @@ export function OrderListDrawer({
   onClear,
 }: OrderListDrawerProps) {
   const [open, setOpen] = useState(false);
+  const [confirmClear, setConfirmClear] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      setConfirmClear(false);
+      return;
+    }
     const previousFocus = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
 
@@ -107,11 +111,17 @@ export function OrderListDrawer({
                         {item.size ? ` • Size ${item.size}` : ''} ({' '}
                         {item.product.fit} fit)
                       </div>
+                      {item.quantity >= 10 && (
+                        <div className="drawer-item__limit">
+                          Max 10 pcs per item (message us for bulk)
+                        </div>
+                      )}
                     </div>
 
                     <div className="drawer-item__controls">
                       <button
                         type="button"
+                        disabled={item.quantity <= 1}
                         aria-label={`Decrease ${item.product.name} quantity`}
                         onClick={() =>
                           onUpdateQty(
@@ -128,6 +138,7 @@ export function OrderListDrawer({
                       <span className="qty-value">{item.quantity}</span>
                       <button
                         type="button"
+                        disabled={item.quantity >= 10}
                         aria-label={`Increase ${item.product.name} quantity`}
                         onClick={() =>
                           onUpdateQty(
@@ -158,16 +169,52 @@ export function OrderListDrawer({
             </div>
 
             <div className="drawer-footer">
-              <RippleButton
-                href={buildWhatsAppUrl(buildListMessage(items))}
-                variant="primary"
-                external
-              >
-                Order now on WhatsApp ({totalQty})
-              </RippleButton>
-              <RippleButton variant="ghost" size="sm" onClick={onClear}>
-                Clear list
-              </RippleButton>
+              {confirmClear ? (
+                <div className="drawer-clear-alert" role="alert">
+                  <p className="drawer-clear-alert__text">
+                    Hold on — your Zone Out drop is ready to order! Sure you
+                    want to clear your cart?
+                  </p>
+                  <div className="drawer-clear-alert__actions">
+                    <RippleButton
+                      variant="primary"
+                      size="sm"
+                      onClick={() => setConfirmClear(false)}
+                    >
+                      Keep my cart
+                    </RippleButton>
+                    <RippleButton
+                      variant="ghost"
+                      size="sm"
+                      hoverIcon="none"
+                      onClick={() => {
+                        setConfirmClear(false);
+                        onClear();
+                      }}
+                    >
+                      Yes, clear
+                    </RippleButton>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <RippleButton
+                    href={buildWhatsAppUrl(buildListMessage(items))}
+                    variant="primary"
+                    external
+                  >
+                    Order now on WhatsApp ({totalQty})
+                  </RippleButton>
+                  <RippleButton
+                    variant="ghost"
+                    size="sm"
+                    hoverIcon="none"
+                    onClick={() => setConfirmClear(true)}
+                  >
+                    Clear list
+                  </RippleButton>
+                </>
+              )}
             </div>
           </aside>
         </>

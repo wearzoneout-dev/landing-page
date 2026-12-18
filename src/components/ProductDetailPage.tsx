@@ -8,6 +8,7 @@ interface ProductDetailPageProps {
   product: Product;
   initialColorIdx?: number;
   onBack: () => void;
+  isInCart: (productId: string, colorName: string, size: string) => boolean;
   onAddToList: (
     product: Product,
     color: ProductColor,
@@ -20,6 +21,7 @@ export function ProductDetailPage({
   product,
   initialColorIdx = 0,
   onBack,
+  isInCart,
   onAddToList,
 }: ProductDetailPageProps) {
   const [colorIdx, setColorIdx] = useState(initialColorIdx);
@@ -27,7 +29,6 @@ export function ProductDetailPage({
     product.sizes.includes('L') ? 'L' : product.sizes[0]
   );
   const [qtyInput, setQtyInput] = useState('1');
-  const [justAdded, setJustAdded] = useState(false);
 
   useEffect(() => {
     setColorIdx(initialColorIdx);
@@ -46,6 +47,7 @@ export function ProductDetailPage({
 
   const currentColor = product.colors[colorIdx] || product.colors[0];
   const validQty = isInvalid ? 1 : parsedQty;
+  const alreadyInCart = isInCart(product.id, currentColor.name, selectedSize);
 
   const waMessage = `Hi Zone Out, I want to order now: ${product.name} (${currentColor.name}, Size ${selectedSize}, Qty ${validQty}, ${product.fit} fit).`;
   const bulkWaMessage = `Hi Zone Out, I want to order more than 10 pieces (${qtyInput || '10+'} pcs) of ${product.name} (${currentColor.name}, ${product.fit} fit). Please share bulk pricing.`;
@@ -54,7 +56,7 @@ export function ProductDetailPage({
     <section className="section-block item-page" aria-labelledby="item-page-title">
       <div className="container">
         <div className="item-page__topbar">
-          <RippleButton variant="ghost" size="sm" onClick={onBack}>
+          <RippleButton variant="ghost" size="sm" hoverIcon="back" onClick={onBack}>
             Back to catalog
           </RippleButton>
         </div>
@@ -212,17 +214,16 @@ export function ProductDetailPage({
                 <RippleButton
                   variant="primary"
                   hoverIcon="cart"
+                  disabled={isInvalid || alreadyInCart}
                   onClick={() => {
-                    if (isInvalid) return;
+                    if (isInvalid || alreadyInCart) return;
                     onAddToList(product, currentColor, selectedSize, validQty);
-                    setJustAdded(true);
-                    window.setTimeout(() => setJustAdded(false), 1500);
                   }}
                 >
                   {isInvalid
                     ? 'Fix quantity (1–10)'
-                    : justAdded
-                      ? 'Added to cart!'
+                    : alreadyInCart
+                      ? 'Already in cart'
                       : 'Add to cart'}
                 </RippleButton>
                 <RippleButton

@@ -67,7 +67,7 @@
     "wholesalePrice": 390,
     "minWholesaleQty": 25,
     "badge": "Custom Print",
-    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "sizes": [ "S", "M", "L", "XL", "XXL"],
     "colors": [
       { "name": "Off White", "hex": "#EFECE6", "image": "/images/product-4.jpg" },
       { "name": "Jet Black", "hex": "#141414", "image": "/images/product-5.jpg" },
@@ -141,7 +141,7 @@
     "wholesalePrice": 495,
     "minWholesaleQty": 25,
     "badge": "Custom Ready",
-    "sizes": ["XS", "S", "M", "L", "XL", "XXL"],
+    "sizes": [ "S", "M", "L", "XL", "XXL"],
     "colors": [
       { "name": "Ash Grey", "hex": "#7E8082", "image": "/images/product-8.jpg" },
       { "name": "Jet Black", "hex": "#141414", "image": "/images/product-5.jpg" },

@@ -63,7 +63,7 @@ export function CatalogFilterStrip({
       aria-label="Filter catalog by category"
     >
       {/* Signature solid orange lead card inspired by the visual category strip */}
-      <button
+      {/* <button
         type="button"
         className={`filter-lead-card ${activeFilter === 'all' ? 'filter-lead-card--active' : ''}`}
         onClick={() => onSelect('all')}
@@ -79,7 +79,7 @@ export function CatalogFilterStrip({
         <span className="filter-lead-card__arrow" aria-hidden="true">
           →
         </span>
-      </button>
+      </button> */}
 
       {tiles.map((tile) => {
         const isActive = activeFilter === tile.id;

@@ -1,6 +1,6 @@
-import { services } from '../data/catalogMeta';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { RippleButton } from './RippleButton';
+import { services } from "../data/catalogMeta";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
+import { RippleButton } from "./RippleButton";
 
 export function Services() {
   return (
@@ -8,21 +8,20 @@ export function Services() {
       <div className="container">
         <div className="section-head">
           <h2 className="section-head__title">What we do</h2>
-          <p className="section-head__sub">
-            Three ways to work with Zone Out: pick one tee off the rack, print
-            your own art, or order for your crew.
+          <p className="section-head__sub ">
+            Three ways to work with Zone Out: pick one tee off the rack, print your own art, or order for your crew.
           </p>
         </div>
 
         <div className="services-grid">
           {services.map((service) => {
             const isInternal =
-              service.id === 'originals' || service.id === 'custom';
+              service.id === "originals" || service.id === "custom";
             const href =
-              service.id === 'originals'
-                ? '#catalog'
-                : service.id === 'custom'
-                  ? '#custom-builder'
+              service.id === "originals"
+                ? "#catalog"
+                : service.id === "custom"
+                  ? "#custom-builder"
                   : buildWhatsAppUrl(service.whatsappMessage);
 
             return (
@@ -36,7 +35,8 @@ export function Services() {
                   <RippleButton
                     href={href}
                     external={!isInternal}
-                    variant={service.id === 'originals' ? 'secondary' : 'primary'}
+                    variant={"primary"
+                    }
                     size="sm"
                   >
                     {service.ctaLabel}

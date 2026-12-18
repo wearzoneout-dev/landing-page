@@ -355,15 +355,6 @@ export function build(t: ZoneOutTheme): string {
   right: 14px;
   bottom: 14px;
   z-index: 95;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 15px;
-  border-radius: ${radii.pill};
-  background-color: var(--accent-orange);
-  color: ${colors.bgPrimary};
-  font-weight: 700;
-  font-size: 0.84rem;
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
 }
 
@@ -486,6 +477,40 @@ export function build(t: ZoneOutTheme): string {
   border: 1px solid #2e2e2e;
   border-radius: ${radii.pill};
   cursor: pointer;
+}
+
+.qty-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.drawer-item__limit {
+  font-size: 0.7rem;
+  color: var(--accent-orange);
+  margin-top: 2px;
+}
+
+.drawer-clear-alert {
+  padding: 14px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--accent-orange);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.drawer-clear-alert__text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.drawer-clear-alert__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .qty-value {

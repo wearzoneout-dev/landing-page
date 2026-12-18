@@ -402,22 +402,27 @@ export function build(t: ZoneOutTheme): string {
   }
 }
 
-.catalog-search {
-  background-color: transparent;
-  border: none;
-  border-bottom: 1px solid var(--border-color);
-  color: var(--text-primary);
-  padding: 8px 4px;
-  font-size: 0.9rem;
+.catalog-search-wrap {
+  position: relative;
   width: 100%;
-  transition: border-color 150ms ease;
 }
 
 @media (min-width: ${breakpoints.md}) {
-  .catalog-search {
+  .catalog-search-wrap {
     width: auto;
-    min-width: 240px;
+    min-width: 280px;
   }
+}
+
+.catalog-search {
+  background-color: ${colors.bgElevated};
+  border: 1px solid #2b2b2b;
+  border-radius: ${radii.pill};
+  color: var(--text-primary);
+  padding: 10px 42px 10px 16px;
+  font-size: 0.88rem;
+  width: 100%;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .catalog-search::placeholder {
@@ -427,6 +432,27 @@ export function build(t: ZoneOutTheme): string {
 .catalog-search:focus {
   outline: none;
   border-color: var(--accent-orange);
+  background-color: var(--bg-secondary);
+}
+
+.catalog-search-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 4px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.catalog-search-btn:hover {
+  color: var(--accent-orange);
 }
 
 .filter-strip {

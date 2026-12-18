@@ -1,26 +1,17 @@
 import { buildWhatsAppUrl } from '../utils/whatsapp';
+import { RippleButton } from './RippleButton';
 
 export function FloatingWhatsApp() {
   return (
-    <a
+    <RippleButton
       href={buildWhatsAppUrl('Hi Zone Out, I want to enquire about ordering tees.')}
-      target="_blank"
-      rel="noopener noreferrer"
+      variant="primary"
+      size="sm"
+      external
       className="floating-wa"
-      aria-label="Chat with Zone Out on WhatsApp"
+      ariaLabel="Chat with Zone Out on WhatsApp"
     >
-      <svg
-        width="18"
-        height="18"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.2"
-        aria-hidden="true"
-      >
-        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-      </svg>
-      <span>WhatsApp</span>
-    </a>
+      WhatsApp
+    </RippleButton>
   );
 }

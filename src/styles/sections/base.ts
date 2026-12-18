@@ -127,7 +127,7 @@ a {
 
 .section-head__sub {
   color: var(--text-secondary);
-  max-width: 56ch;
+  max-width: 80ch;
   margin: 0;
   font-size: 0.88rem;
 }
@@ -201,6 +201,16 @@ a {
   transform: translateY(1px) scale(0.98);
 }
 
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:disabled .btn__hover-icon {
+  display: none;
+}
+
 .btn--primary {
   background-color: var(--accent-orange);
   color: ${colors.bgPrimary};
@@ -267,6 +277,19 @@ a {
   transform: translateX(0);
 }
 
+.btn__hover-icon--left {
+  transform: translateX(6px);
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.btn:hover .btn__hover-icon--left,
+.btn:focus-visible .btn__hover-icon--left {
+  margin-left: 0;
+  margin-right: 2px;
+  transform: translateX(0);
+}
+
 .btn-ripple {
   position: absolute;
   border-radius: 50%;
@@ -304,12 +327,13 @@ a {
   background-color: rgba(16, 16, 16, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid ${colors.borderHairline};
-  transition: height 200ms ease, background-color 200ms ease;
+  transform: translateZ(0);
+  transition: background-color 200ms ease, border-color 200ms ease;
 }
 
 .navbar--scrolled {
-  height: var(--nav-height-scrolled);
   background-color: rgba(16, 16, 16, 0.98);
+  border-bottom-color: #2f2f2f;
 }
 
 .navbar__inner {
@@ -332,7 +356,8 @@ a {
   object-fit: contain;
   mix-blend-mode: lighten;
   filter: contrast(1.06) brightness(1.05);
-  transition: height 200ms ease;
+  transform-origin: left center;
+  transition: transform 200ms ease;
 }
 
 @media (min-width: ${breakpoints.xs}) {
@@ -350,13 +375,7 @@ a {
 }
 
 .navbar--scrolled .navbar__logo {
-  height: 36px;
-}
-
-@media (min-width: ${breakpoints.md}) {
-  .navbar--scrolled .navbar__logo {
-    height: 42px;
-  }
+  transform: scale(0.86);
 }
 
 .navbar__links {

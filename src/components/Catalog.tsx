@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Product } from '../utils/whatsapp';
+import { Search } from "lucide-react";
 import {
   CatalogFilterStrip,
   CatalogVisualFilterId,
@@ -83,14 +84,24 @@ export function Catalog({
             </p>
           </div>
 
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tees, GSM, or style..."
-            aria-label="Search tees"
-            className="catalog-search"
-          />
+          <div className="catalog-search-wrap">
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search tees, GSM, or style..."
+              aria-label="Search tees"
+              className="catalog-search"
+            />
+            <button
+              type="button"
+              aria-label="Search"
+              className="catalog-search-btn"
+              onClick={() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' })}
+            >
+              <Search size={18} />
+            </button>
+          </div>
         </div>
 
         <CatalogFilterStrip
@@ -121,6 +132,7 @@ export function Catalog({
               const colorIdx = activeColors[product.id] ?? 0;
 
               return (
+                
                 <ProductCard
                   key={product.id}
                   product={product}

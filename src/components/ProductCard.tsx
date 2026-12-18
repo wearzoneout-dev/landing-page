@@ -1,6 +1,6 @@
-import { siteConfig } from '../config/siteConfig';
-import { Product } from '../utils/whatsapp';
-import { SmartImage } from './SmartImage';
+import { siteConfig } from "../config/siteConfig";
+import { Product } from "../utils/whatsapp";
+import { SmartImage } from "./SmartImage";
 
 interface ProductCardProps {
   product: Product;
@@ -12,7 +12,6 @@ interface ProductCardProps {
 export function ProductCard({
   product,
   colorIdx,
-  onSelectColor,
   onQuickView,
 }: ProductCardProps) {
   const currentColor = product.colors[colorIdx] || product.colors[0];
@@ -40,7 +39,7 @@ export function ProductCard({
             src={currentColor.image}
             alt={`${product.name} in ${currentColor.name}`}
             tintHex={currentColor.hex}
-            slotLabel={currentColor.image.replace('/images/', '')}
+            slotLabel={currentColor.image.replace("/images/", "")}
           />
           <span className="product-card__quick-hint">View details</span>
         </button>
@@ -55,22 +54,17 @@ export function ProductCard({
           {product.description}
         </p>
 
-        <div
-          className="swatch-row"
-          onClick={(e) => e.stopPropagation()}
-        >
-          {product.colors.map((c, idx) => (
-            <button
+        <div style={{paddingBottom: 0}} className="swatch-row" >
+          {" "}
+          <span className="product-card__type">Colors Available</span>
+          {product.colors.map((c) => (
+            <div
               key={c.name}
-              type="button"
-              className={`swatch-btn ${idx === colorIdx ? 'swatch-btn--active' : ''}`}
+              className={`swatch-btn`}
               style={{ backgroundColor: c.hex }}
-              aria-label={`Select ${c.name} for ${product.name}`}
-              aria-pressed={idx === colorIdx}
-              onClick={() => onSelectColor(idx)}
-            />
+            >
+            </div>
           ))}
-          <span className="swatch-label">{currentColor.name}</span>
         </div>
       </div>
 

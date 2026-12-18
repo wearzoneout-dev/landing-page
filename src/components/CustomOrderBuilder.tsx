@@ -1,28 +1,32 @@
-import { useState } from 'react';
+import { useState } from "react";
 import {
   customBaseColors,
   customDemoVarieties,
   customPlacements,
   CustomPlacementKey,
-} from '../data/catalogMeta';
-import { buildWhatsAppUrl } from '../utils/whatsapp';
-import { RippleButton } from './RippleButton';
-import { SmartImage } from './SmartImage';
+} from "../data/catalogMeta";
+import { buildWhatsAppUrl } from "../utils/whatsapp";
+import { RippleButton } from "./RippleButton";
+import { SmartImage } from "./SmartImage";
 
 export function CustomOrderBuilder() {
-  const [fit, setFit] = useState<'Oversized (240 GSM)' | 'Regular (200 GSM)'>(
-    'Oversized (240 GSM)'
+  const [fit, setFit] = useState<"Oversized (240 GSM)" | "Regular (200 GSM)">(
+    "Oversized (240 GSM)",
   );
   const [color, setColor] = useState(customBaseColors[0]);
-  const [placement, setPlacement] = useState<CustomPlacementKey>('Front Chest');
+  const [placement, setPlacement] = useState<CustomPlacementKey>("Front Chest");
   const [qty, setQty] = useState(2);
 
   const demo = customDemoVarieties[color.name][placement];
 
-  const message = `Hi Zone Out, I want custom printing on ${qty} cotton ${qty === 1 ? 't-shirt' : 't-shirts'} (max 10 pcs):\n- Fit: ${fit}\n- Colour: ${color.name}\n- Print placement: ${placement}\n\nI have my design ready to share.`;
+  const message = `Hi Zone Out, I want custom printing on ${qty} cotton ${qty === 1 ? "t-shirt" : "t-shirts"}:\n- Fit: ${fit}\n- Colour: ${color.name}\n- Print placement: ${placement}\n\nI have my design ready to share.`;
 
   return (
-    <section className="section-block" id="custom-builder" style={{ paddingTop: 0 }}>
+    <section
+      className="section-block"
+      id="custom-builder"
+      style={{ paddingTop: 0 }}
+    >
       <div className="container">
         <div className="patch-card custom-builder">
           <div className="custom-builder__header">
@@ -55,16 +59,18 @@ export function CustomOrderBuilder() {
             <div>
               <div className="modal-label">1. Cotton Fit</div>
               <div className="chip-group">
-                {(['Oversized (240 GSM)', 'Regular (200 GSM)'] as const).map((f) => (
-                  <button
-                    key={f}
-                    type="button"
-                    className={`chip chip--compact ${fit === f ? 'chip--active' : ''}`}
-                    onClick={() => setFit(f)}
-                  >
-                    {f}
-                  </button>
-                ))}
+                {(["Oversized (240 GSM)", "Regular (200 GSM)"] as const).map(
+                  (f) => (
+                    <button
+                      key={f}
+                      type="button"
+                      className={`chip chip--compact ${fit === f ? "chip--active" : ""}`}
+                      onClick={() => setFit(f)}
+                    >
+                      {f}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
 
@@ -77,7 +83,7 @@ export function CustomOrderBuilder() {
                   <button
                     key={c.name}
                     type="button"
-                    className={`swatch-btn ${color.name === c.name ? 'swatch-btn--active' : ''}`}
+                    className={`swatch-btn ${color.name === c.name ? "swatch-btn--active" : ""}`}
                     style={{ backgroundColor: c.hex }}
                     aria-label={`Choose ${c.name}`}
                     onClick={() => setColor(c)}
@@ -93,7 +99,7 @@ export function CustomOrderBuilder() {
                   <button
                     key={p}
                     type="button"
-                    className={`chip chip--compact ${placement === p ? 'chip--active' : ''}`}
+                    className={`chip chip--compact ${placement === p ? "chip--active" : ""}`}
                     onClick={() => setPlacement(p)}
                   >
                     {p}
@@ -105,8 +111,8 @@ export function CustomOrderBuilder() {
             <div>
               <div className="modal-label custom-qty-head">
                 <span>4. Qty (max 10)</span>
-                <strong style={{ color: 'var(--accent-orange)' }}>
-                  {qty} {qty === 1 ? 'pc' : 'pcs'}
+                <strong style={{ color: "var(--accent-orange)" }}>
+                  {qty} {qty === 1 ? "pc" : "pcs"}
                 </strong>
               </div>
               <input
@@ -125,8 +131,11 @@ export function CustomOrderBuilder() {
               </div>
             </div>
             <div className="">
-              <div className="modal-label" style={{ marginBottom: '0.2rem' }}>
-                <strong>Note: </strong> For custom printing, you will need to share your design with us after placing the order. We will confirm the print placement and provide a final quote before production.
+              <div className="modal-label" style={{ marginBottom: "0.2rem" }}>
+                <strong>Note: </strong> For custom printing, you will need to
+                share your design with us after placing the order. We will
+                confirm the print placement and provide a final quote before
+                production.
               </div>
             </div>
 

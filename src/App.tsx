@@ -97,10 +97,13 @@ export function App() {
       );
       if (idx >= 0) {
         const next = [...prev];
-        next[idx] = { ...next[idx], quantity: next[idx].quantity + qty };
+        next[idx] = {
+          ...next[idx],
+          quantity: Math.min(10, next[idx].quantity + qty),
+        };
         return next;
       }
-      return [...prev, { product, color, size, quantity: qty }];
+      return [...prev, { product, color, size, quantity: Math.min(10, qty) }];
     });
     showToast(
       `Added ${qty} × ${product.name} (${color.name}${size ? `, ${size}` : ''})`
@@ -114,17 +117,26 @@ export function App() {
     delta: number
   ) => {
     setOrderList((prev) =>
-      prev
-        .map((item) =>
-          item.product.id === productId &&
-          item.color.name === colorName &&
-          item.size === size
-            ? { ...item, quantity: item.quantity + delta }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
+      prev.map((item) =>
+        item.product.id === productId &&
+        item.color.name === colorName &&
+        item.size === size
+          ? {
+              ...item,
+              quantity: Math.max(1, Math.min(10, item.quantity + delta)),
+            }
+          : item
+      )
     );
   };
+
+  const isInCart = (productId: string, colorName: string, size: string) =>
+    orderList.some(
+      (item) =>
+        item.product.id === productId &&
+        item.color.name === colorName &&
+        item.size === size
+    );
 
   const handleRemoveItem = (
     productId: string,
@@ -153,6 +165,7 @@ export function App() {
             product={activeItem.product}
             initialColorIdx={activeItem.colorIdx}
             onBack={closeItemPage}
+            isInCart={isInCart}
             onAddToList={handleAddToList}
           />
         ) : (
