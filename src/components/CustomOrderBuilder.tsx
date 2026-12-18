@@ -25,8 +25,19 @@ export function CustomOrderBuilder() {
     <section className="section-block" id="custom-builder" style={{ paddingTop: 0 }}>
       <div className="container">
         <div className="patch-card custom-builder">
+          <div className="custom-builder__header">
+            <span className="woven-tag woven-tag--orange">Custom Printing</span>
+            <h2 className="display-title custom-builder__title">
+              Build your custom tee run
+            </h2>
+            <p className="custom-builder__sub">
+              Up to 10 custom pieces per run. Pick your fit, colour, and print
+              placement, then order now on WhatsApp.
+            </p>
+          </div>
+
           <div className="custom-builder__preview-col">
-            <div className="custom-demo-frame">
+            <div className="custom-demo-frame ">
               <SmartImage
                 src={demo.image}
                 alt={`${color.name} tee, ${placement} custom print demo`}
@@ -42,25 +53,13 @@ export function CustomOrderBuilder() {
 
           <div className="custom-builder__controls">
             <div>
-              <span className="woven-tag woven-tag--orange">Custom Printing</span>
-              <h2 className="display-title custom-builder__title">
-                Build your custom tee run
-              </h2>
-              <p className="custom-builder__sub">
-                Up to 10 custom pieces per run. Pick your cotton fit, colour,
-                and print placement, and we send back a preview and quote on
-                WhatsApp.
-              </p>
-            </div>
-
-            <div>
               <div className="modal-label">1. Cotton Fit</div>
               <div className="chip-group">
                 {(['Oversized (240 GSM)', 'Regular (200 GSM)'] as const).map((f) => (
                   <button
                     key={f}
                     type="button"
-                    className={`chip ${fit === f ? 'chip--active' : ''}`}
+                    className={`chip chip--compact ${fit === f ? 'chip--active' : ''}`}
                     onClick={() => setFit(f)}
                   >
                     {f}
@@ -71,7 +70,7 @@ export function CustomOrderBuilder() {
 
             <div>
               <div className="modal-label">
-                2. Tee Colour: <strong>{color.name}</strong>
+                2. Colour: <strong>{color.name}</strong>
               </div>
               <div className="swatch-row swatch-row--compact">
                 {customBaseColors.map((c) => (
@@ -94,7 +93,7 @@ export function CustomOrderBuilder() {
                   <button
                     key={p}
                     type="button"
-                    className={`chip ${placement === p ? 'chip--active' : ''}`}
+                    className={`chip chip--compact ${placement === p ? 'chip--active' : ''}`}
                     onClick={() => setPlacement(p)}
                   >
                     {p}
@@ -105,9 +104,9 @@ export function CustomOrderBuilder() {
 
             <div>
               <div className="modal-label custom-qty-head">
-                <span>4. Quantity (max 10 pieces)</span>
+                <span>4. Qty (max 10)</span>
                 <strong style={{ color: 'var(--accent-orange)' }}>
-                  {qty} {qty === 1 ? 'piece' : 'pieces'}
+                  {qty} {qty === 1 ? 'pc' : 'pcs'}
                 </strong>
               </div>
               <input
@@ -125,13 +124,19 @@ export function CustomOrderBuilder() {
                 <span>10 max</span>
               </div>
             </div>
+            <div className="">
+              <div className="modal-label" style={{ marginBottom: '0.2rem' }}>
+                <strong>Note: </strong> For custom printing, you will need to share your design with us after placing the order. We will confirm the print placement and provide a final quote before production.
+              </div>
+            </div>
 
             <RippleButton
               href={buildWhatsAppUrl(message)}
               variant="primary"
+              size="sm"
               external
             >
-              Send custom brief on WhatsApp
+              Order now on WhatsApp
             </RippleButton>
           </div>
         </div>

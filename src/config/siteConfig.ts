@@ -10,16 +10,18 @@ export const siteConfig = {
   tagline: 'Wear what you want!',
   shortTag: 'ZONEOUT',
 
-  // PLACEHOLDER: Replace with your real WhatsApp number (country code + number, no + or spaces)
-  whatsappNumber: '910000000000',
+  // WhatsApp number (country code + number, no + or spaces)
+  whatsappNumber: import.meta.env.VITE_WHATSAPP_NUMBER || '910000000000',
 
-  // PLACEHOLDER: Replace with your real contact & social details
+  // Contact & social details loaded from .env
   contact: {
-    whatsappDisplay: '+91 00000 00000', // PLACEHOLDER
-    instagramHandle: '@zoneout.wear', // PLACEHOLDER
-    instagramUrl: 'https://instagram.com/zoneout.wear', // PLACEHOLDER
-    email: 'hello@zoneoutwear.example', // PLACEHOLDER
-    city: 'Mumbai, India', // PLACEHOLDER
+    whatsappDisplay:
+      import.meta.env.VITE_WHATSAPP_DISPLAY || '+91 00000 00000',
+    instagramHandle: import.meta.env.VITE_INSTAGRAM_HANDLE || '@zoneout.wear',
+    instagramUrl:
+      import.meta.env.VITE_INSTAGRAM_URL || 'https://instagram.com/zoneout.wear',
+    email: import.meta.env.VITE_CONTACT_EMAIL || 'hello@zoneoutwear.example',
+    city: import.meta.env.VITE_CONTACT_CITY || 'Mumbai, India',
   },
 
   // Currency symbol for catalog prices

@@ -23,7 +23,7 @@ export function BulkBanner() {
             variant="primary"
             external
           >
-            Get bulk quote on WhatsApp
+            Order bulk now
           </RippleButton>
         </div>
       </div>

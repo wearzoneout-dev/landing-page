@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { siteConfig } from './config/siteConfig';
 import { useScrollParallax } from './hooks/useScrollParallax';
 import productsData from './data/products.json';
@@ -12,7 +12,7 @@ import { CustomOrderBuilder } from './components/CustomOrderBuilder';
 import { OffersCarousel } from './components/OffersCarousel';
 import { ShopByFit } from './components/ShopByFit';
 import { Catalog } from './components/Catalog';
-import { QuickViewModal } from './components/QuickViewModal';
+import { ProductDetailPage } from './components/ProductDetailPage';
 import { ZipperDivider } from './components/ZipperDivider';
 import { HowItWorks } from './components/HowItWorks';
 import { BulkBanner } from './components/BulkBanner';
@@ -27,11 +27,53 @@ export function App() {
   useScrollParallax();
   const [selectedFit, setSelectedFit] = useState<string>('all');
   const [orderList, setOrderList] = useState<ListItem[]>([]);
-  const [quickView, setQuickView] = useState<{
+  const [activeItem, setActiveItem] = useState<{
     product: Product;
     colorIdx: number;
   } | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+
+  // Support browser back/forward navigation and navbar anchor jumps from item page
+  useEffect(() => {
+    const syncFromHash = () => {
+      const hash = window.location.hash;
+      const match = hash.match(/^#item\/([^?]+)(?:\?color=(\d+))?/);
+      if (match) {
+        const found = products.find((p) => p.id === match[1]);
+        if (found) {
+          setActiveItem({
+            product: found,
+            colorIdx: Number(match[2] || 0),
+          });
+          return;
+        }
+      }
+      setActiveItem(null);
+      if (hash && hash !== '#top') {
+        const targetId = hash.slice(1);
+        window.requestAnimationFrame(() => {
+          document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      }
+    };
+
+    syncFromHash();
+    window.addEventListener('hashchange', syncFromHash);
+    return () => window.removeEventListener('hashchange', syncFromHash);
+  }, []);
+
+  const openItemPage = (product: Product, colorIdx: number) => {
+    window.location.hash = `#item/${product.id}?color=${colorIdx}`;
+    setActiveItem({ product, colorIdx });
+  };
+
+  const closeItemPage = () => {
+    window.location.hash = '#catalog';
+    setActiveItem(null);
+    window.setTimeout(() => {
+      document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth' });
+    }, 50);
+  };
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -43,7 +85,8 @@ export function App() {
   const handleAddToList = (
     product: Product,
     color: ProductColor,
-    size?: string
+    size?: string,
+    qty = 1
   ) => {
     setOrderList((prev) => {
       const idx = prev.findIndex(
@@ -54,13 +97,13 @@ export function App() {
       );
       if (idx >= 0) {
         const next = [...prev];
-        next[idx] = { ...next[idx], quantity: next[idx].quantity + 1 };
+        next[idx] = { ...next[idx], quantity: next[idx].quantity + qty };
         return next;
       }
-      return [...prev, { product, color, size, quantity: 1 }];
+      return [...prev, { product, color, size, quantity: qty }];
     });
     showToast(
-      `Added ${product.name} (${color.name}${size ? `, ${size}` : ''})`
+      `Added ${qty} × ${product.name} (${color.name}${size ? `, ${size}` : ''})`
     );
   };
 
@@ -105,34 +148,37 @@ export function App() {
       <ScrollProgress />
       <Navbar />
       <main>
-        <Hero />
-        <Ticker />
-        <Services />
-        <CustomOrderBuilder />
-        <OffersCarousel />
-        {siteConfig.features.showShopByFit && (
-          <ShopByFit onSelectFit={setSelectedFit} />
+        {activeItem ? (
+          <ProductDetailPage
+            product={activeItem.product}
+            initialColorIdx={activeItem.colorIdx}
+            onBack={closeItemPage}
+            onAddToList={handleAddToList}
+          />
+        ) : (
+          <>
+            <Hero />
+            <Ticker />
+            <Services />
+            <CustomOrderBuilder />
+            <OffersCarousel />
+            {siteConfig.features.showShopByFit && (
+              <ShopByFit onSelectFit={setSelectedFit} />
+            )}
+            <Catalog
+              products={products}
+              selectedFit={selectedFit}
+              onSelectFit={setSelectedFit}
+              onQuickView={openItemPage}
+            />
+            <ZipperDivider />
+            <HowItWorks />
+            <BulkBanner />
+            <Testimonials />
+          </>
         )}
-        <Catalog
-          products={products}
-          selectedFit={selectedFit}
-          onSelectFit={setSelectedFit}
-          onQuickView={(product, colorIdx) =>
-            setQuickView({ product, colorIdx })
-          }
-        />
-        <ZipperDivider />
-        <HowItWorks />
-        <BulkBanner />
-        <Testimonials />
       </main>
       <Footer />
-      <QuickViewModal
-        product={quickView?.product ?? null}
-        initialColorIdx={quickView?.colorIdx ?? 0}
-        onClose={() => setQuickView(null)}
-        onAddToList={handleAddToList}
-      />
       <OrderListDrawer
         items={orderList}
         onUpdateQty={handleUpdateQty}

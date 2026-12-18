@@ -37,59 +37,88 @@ export function build(t: ZoneOutTheme): string {
 
 .service-card__title {
   font-family: var(--font-display);
-  font-size: 1.6rem;
+  font-size: 1.35rem;
   text-transform: uppercase;
   letter-spacing: 0.025em;
-  margin: 14px 0 8px 0;
+  margin: 12px 0 6px 0;
   line-height: 1.05;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .service-card__title {
+    font-size: 1.6rem;
+    margin: 14px 0 8px 0;
+  }
 }
 
 .service-card__desc {
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   margin: 0;
 }
 
-/* Custom Order Builder */
+@media (min-width: ${breakpoints.md}) {
+  .service-card__desc {
+    font-size: 0.92rem;
+  }
+}
+
+/* Custom Order Builder — Mobile: Title -> Compact Image -> Inputs (fits one screen) */
 .custom-builder {
-  padding: 28px 22px;
+  padding: 18px 14px;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 28px;
+  gap: 12px;
+  align-items: start;
   background-color: ${colors.bgElevated};
   border: 1px solid #232323;
+}
+
+.custom-builder__header {
+  grid-column: 1 / -1;
+  text-align: center;
+  max-width: 56ch;
+  margin-inline: auto;
 }
 
 @media (min-width: 820px) {
   .custom-builder {
     grid-template-columns: 0.9fr 1.1fr;
-    padding: 40px;
-    gap: 44px;
+    padding: 36px;
+    gap: 24px 40px;
     align-items: center;
   }
 }
 
 .custom-builder__title {
-  font-size: clamp(1.8rem, 3.8vw, 2.4rem);
-  margin: 12px 0 8px 0;
+  font-size: clamp(1.35rem, 3.8vw, 2.3rem);
+  margin: 8px 0 4px 0;
 }
 
 .custom-builder__sub {
   color: var(--text-secondary);
-  font-size: 0.92rem;
+  font-size: 0.8rem;
   margin: 0;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .custom-builder__sub {
+    font-size: 0.9rem;
+  }
 }
 
 .custom-builder__preview-col {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  gap: 6px;
 }
 
 .custom-demo-frame {
   position: relative;
+  width: min(190px, 52vw);
+  max-height: 28vh;
   aspect-ratio: 3 / 4;
-  max-height: 380px;
   background-color: var(--bg-primary);
   border: 1px solid #232323;
   border-radius: ${radii.xs};
@@ -97,8 +126,15 @@ export function build(t: ZoneOutTheme): string {
 }
 
 @media (min-width: 820px) {
+  .custom-builder__preview-col {
+    align-items: stretch;
+    gap: 10px;
+  }
   .custom-demo-frame {
-    max-height: none;
+    width: 100%;
+    max-width: 420px;
+    max-height: 62vh;
+    margin-inline: auto;
   }
 }
 
@@ -109,25 +145,49 @@ export function build(t: ZoneOutTheme): string {
 
 .custom-demo-overlay {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: 8px;
+  left: 8px;
+  right: 8px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 8px;
+  gap: 4px;
   pointer-events: none;
+}
+
+.custom-demo-overlay .woven-tag:not(.woven-tag--orange) {
+  display: none;
+}
+
+@media (min-width: ${breakpoints.sm}) {
+  .custom-demo-overlay .woven-tag:not(.woven-tag--orange) {
+    display: inline-flex;
+  }
 }
 
 .custom-demo-caption {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .custom-demo-caption {
+    font-size: 0.82rem;
+  }
 }
 
 .custom-builder__controls {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .custom-builder__controls {
+    gap: 18px;
+  }
 }
 
 .custom-qty-head {
@@ -194,7 +254,7 @@ export function build(t: ZoneOutTheme): string {
 }
 
 .offers-carousel__title {
-  font-size: clamp(1.45rem, 3.5vw, 2.15rem);
+  font-size: clamp(1.35rem, 3.5vw, 2.15rem);
   margin: 0 0 6px 0;
 }
 
@@ -202,7 +262,13 @@ export function build(t: ZoneOutTheme): string {
   color: var(--text-secondary);
   margin: 0;
   max-width: 58ch;
-  font-size: 0.92rem;
+  font-size: 0.86rem;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .offers-carousel__sub {
+    font-size: 0.92rem;
+  }
 }
 
 .offers-carousel__footer {
@@ -536,14 +602,8 @@ export function build(t: ZoneOutTheme): string {
 
 .product-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px 16px;
-}
-
-@media (min-width: ${breakpoints.xs}) {
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px 10px;
 }
 
 @media (min-width: ${breakpoints.md}) {
@@ -568,7 +628,7 @@ export function build(t: ZoneOutTheme): string {
   background-color: ${colors.bgElevated};
   border: 1px solid ${colors.borderSubtle};
   border-radius: 6px;
-  padding: 12px;
+  padding: 8px;
   translate: 0 0;
   transition:
     translate 220ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -601,6 +661,7 @@ export function build(t: ZoneOutTheme): string {
 .product-card__media {
   position: relative;
   aspect-ratio: 3 / 4;
+  max-height: 46vh;
   background-color: var(--bg-secondary);
   border: 1px solid ${colors.borderHairline};
   border-radius: ${radii.xs};
@@ -648,7 +709,7 @@ export function build(t: ZoneOutTheme): string {
 }
 
 .product-card__type {
-  font-size: 0.72rem;
+  font-size: 0.66rem;
   font-weight: 500;
   color: var(--text-secondary);
   letter-spacing: 0.01em;
@@ -659,11 +720,11 @@ export function build(t: ZoneOutTheme): string {
 
 .product-card__title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: 0.96rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   line-height: 1.15;
-  margin: 0 0 6px 0;
+  margin: 0 0 4px 0;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -671,12 +732,26 @@ export function build(t: ZoneOutTheme): string {
 
 .product-card__desc {
   color: var(--text-secondary);
-  font-size: 0.82rem;
-  margin: 0 0 12px 0;
-  line-height: 1.45;
+  font-size: 0.74rem;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+@media (min-width: ${breakpoints.sm}) {
+  .product-card__type {
+    font-size: 0.72rem;
+  }
+  .product-card__title {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .product-card__desc {
+    font-size: 0.82rem;
+    margin-bottom: 12px;
+  }
 }
 
 .swatch-row {
@@ -726,19 +801,29 @@ export function build(t: ZoneOutTheme): string {
 
 .product-card__price {
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 
 .product-card__sizes {
-  font-size: 0.74rem;
+  font-size: 0.66rem;
   color: var(--text-secondary);
 }
 
 .product-card__wholesale {
-  font-size: 0.74rem;
+  font-size: 0.66rem;
   color: var(--text-secondary);
+}
+
+@media (min-width: ${breakpoints.sm}) {
+  .product-card__price {
+    font-size: 1.35rem;
+  }
+  .product-card__sizes,
+  .product-card__wholesale {
+    font-size: 0.74rem;
+  }
 }
 
 .catalog-empty {

@@ -48,7 +48,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h3 className="footer__heading">Contact (Placeholders)</h3>
+            <h3 className="footer__heading">Contact</h3>
             <ul className="footer__list">
               <li>
                 <a

@@ -118,7 +118,7 @@ a {
 
 .section-head__title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4.5vw, 2.85rem);
+  font-size: clamp(1.6rem, 4.5vw, 2.85rem);
   text-transform: uppercase;
   letter-spacing: 0.025em;
   line-height: 1;
@@ -129,7 +129,13 @@ a {
   color: var(--text-secondary);
   max-width: 56ch;
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .section-head__sub {
+    font-size: 0.95rem;
+  }
 }
 
 /* Minimalist Surfaces & Labels */
@@ -376,6 +382,10 @@ a {
   gap: 10px;
 }
 
+.navbar__wa-btn {
+  display: none;
+}
+
 .navbar__menu-btn {
   display: inline-flex;
   align-items: center;
@@ -401,17 +411,20 @@ a {
 }
 
 .mobile-drawer__link {
-  font-family: var(--font-display);
-  font-size: 1.65rem;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 10px 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 12px 0;
   border-bottom: 1px solid ${colors.borderHairline};
 }
 
 @media (min-width: ${breakpoints.nav}) {
   .navbar__links {
     display: flex;
+  }
+  .navbar__wa-btn {
+    display: inline-flex;
   }
   .navbar__menu-btn {
     display: none;
@@ -456,7 +469,7 @@ a {
 
 .hero__headline {
   font-family: var(--font-display);
-  font-size: clamp(3.1rem, 10vw, 5.5rem);
+  font-size: clamp(2.4rem, 9vw, 5.5rem);
   text-transform: uppercase;
   line-height: 0.95;
   letter-spacing: 0.02em;
@@ -505,9 +518,16 @@ a {
 
 .hero__sub {
   color: var(--text-secondary);
-  font-size: 1.02rem;
+  font-size: 0.92rem;
   max-width: 44ch;
-  margin: 0 0 28px 0;
+  margin: 0 0 24px 0;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .hero__sub {
+    font-size: 1.02rem;
+    margin-bottom: 28px;
+  }
 }
 
 .hero__ctas {

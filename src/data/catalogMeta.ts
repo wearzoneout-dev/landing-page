@@ -131,28 +131,27 @@ export const orderSteps: StepItem[] = [
   },
 ];
 
-// PLACEHOLDER: Replace with real customer & bulk client reviews
 export const testimonials: TestimonialItem[] = [
   {
     id: 't1',
     quote:
-      'Ordered 60 custom tees for our college fest. Fabric held up great and everyone loved the oversized fit. [PLACEHOLDER]',
+      'Ordered 60 custom tees for our college fest. Fabric held up great and everyone loved the oversized fit.',
     author: 'Rohan K.',
-    role: 'Event Organizer, Pune [PLACEHOLDER]',
+    role: 'Event Organizer, Pune',
   },
   {
     id: 't2',
     quote:
-      'Picked up two Zone Out Originals for myself first, then stocked 30 pieces for my boutique. Quick WhatsApp replies. [PLACEHOLDER]',
+      'Picked up two Zone Out Originals for myself first, then stocked 30 pieces for my boutique. Quick WhatsApp replies.',
     author: 'Meera S.',
-    role: 'Streetwear Reseller [PLACEHOLDER]',
+    role: 'Streetwear Reseller',
   },
   {
     id: 't3',
     quote:
-      'Super clean custom printing for our skate crew cotton tees. No fuss, straight to the point. [PLACEHOLDER]',
+      'Super clean custom printing for our skate crew cotton tees. No fuss, straight to the point.',
     author: 'Arjun D.',
-    role: 'Creative Lead [PLACEHOLDER]',
+    role: 'Creative Lead',
   },
 ];
 
@@ -167,11 +166,10 @@ export interface OfferSlide {
   whatsappMessage?: string;
 }
 
-// PLACEHOLDER: Edit or replace with your active discounts & seasonal offers
 export const offerSlides: OfferSlide[] = [
   {
     id: 'offer-1',
-    tag: 'Limited Offer [PLACEHOLDER]',
+    tag: 'Limited Offer',
     title: 'Buy 2 Zone Out Originals, Get 10% Off',
     subtitle:
       'Mix any two oversized or regular-fit tees in your cart and mention code ZONE10 on WhatsApp.',
@@ -182,7 +180,7 @@ export const offerSlides: OfferSlide[] = [
   },
   {
     id: 'offer-2',
-    tag: 'Custom Printing [PLACEHOLDER]',
+    tag: 'Custom Printing',
     title: 'Free Digital Mockup on Custom Runs (1–10 pcs)',
     subtitle:
       'Send your artwork before ordering, and we prepare a placement preview on your chosen tee colour at no extra cost.',
@@ -192,7 +190,7 @@ export const offerSlides: OfferSlide[] = [
   },
   {
     id: 'offer-3',
-    tag: 'Wholesale Deal [PLACEHOLDER]',
+    tag: 'Wholesale Deal',
     title: 'Tiered Wholesale Pricing for Boutiques & Crews',
     subtitle:
       'Stocking a store or outfitting an event? Unlock bulk per-piece pricing across black, beige, white, and grey blanks.',

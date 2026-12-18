@@ -57,6 +57,7 @@ export function Navbar() {
               )}
               variant="primary"
               size="sm"
+              className="navbar__wa-btn"
               external
             >
               WhatsApp

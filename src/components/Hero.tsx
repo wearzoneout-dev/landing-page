@@ -124,15 +124,15 @@ export function Hero() {
           <div className="hero__ctas">
             <RippleButton
               href={buildWhatsAppUrl(
-                'Hi Zone Out, I want to order a t-shirt!'
+                'Hi Zone Out, I want to order a t-shirt now!'
               )}
               variant="primary"
               external
             >
-              Order on WhatsApp
+              Order now
             </RippleButton>
             <RippleButton href="#catalog" variant="secondary">
-              Browse catalog
+              Shop the drop
             </RippleButton>
           </div>
         </div>

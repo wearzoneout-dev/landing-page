@@ -219,7 +219,7 @@ export function build(t: ZoneOutTheme): string {
 
 .bulk-banner__title {
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-size: clamp(1.55rem, 4vw, 2.75rem);
   text-transform: uppercase;
   line-height: 1;
   margin: 10px 0 8px 0;
@@ -229,7 +229,13 @@ export function build(t: ZoneOutTheme): string {
   color: var(--text-secondary);
   margin: 0;
   max-width: 52ch;
-  font-size: 0.94rem;
+  font-size: 0.86rem;
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .bulk-banner__sub {
+    font-size: 0.94rem;
+  }
 }
 
 /* Testimonials */
@@ -503,7 +509,67 @@ export function build(t: ZoneOutTheme): string {
   gap: 10px;
 }
 
-/* Quick-View Modal */
+/* Item Detail Page (Separate View) */
+.item-page {
+  padding-block: 36px 72px;
+}
+
+.item-page__topbar {
+  margin-bottom: 18px;
+}
+
+.item-page__card {
+  padding: 20px;
+  background-color: ${colors.bgElevated};
+  border: 1px solid ${colors.borderSubtle};
+}
+
+@media (min-width: ${breakpoints.md}) {
+  .item-page__card {
+    padding: 36px;
+  }
+}
+
+.item-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.item-qty-input {
+  width: 112px;
+  padding: 9px 14px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: ${radii.pill};
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.item-qty-input:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+}
+
+.item-qty-input--error {
+  border-color: #ff4d4d;
+}
+
+.item-qty-error {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: #ff8a8a;
+  line-height: 1.45;
+}
+
+.item-qty-error__link {
+  color: var(--accent-orange);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Quick-View / Item Detail Shared Layout */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -559,6 +625,10 @@ export function build(t: ZoneOutTheme): string {
 
 .modal-media {
   aspect-ratio: 3 / 4;
+  width: 100%;
+  max-width: min(440px, 74vw);
+  max-height: 68vh;
+  margin-inline: auto;
   background-color: var(--bg-primary);
   border: 1px solid #242424;
   border-radius: ${radii.xs};

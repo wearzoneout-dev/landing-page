@@ -163,7 +163,7 @@ export function OrderListDrawer({
                 variant="primary"
                 external
               >
-                Send list on WhatsApp ({totalQty})
+                Order now on WhatsApp ({totalQty})
               </RippleButton>
               <RippleButton variant="ghost" size="sm" onClick={onClear}>
                 Clear list
